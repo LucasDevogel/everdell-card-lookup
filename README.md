@@ -28,10 +28,16 @@ python scripts/build_cards.py
 python -m pytest tests
 ```
 
-## Sources
+## Credits
 
-- Card images and English rules text: [Dized Rules – Everdell](https://rules.dized.com/game/0GI6_zUiQh2U27DV_13LJw/everdell).
-  Images are linked from Dized, not stored in this repository.
-- Dutch card names: Dutch translation of the cards by Karel Titeca (v06).
+- **Everdell** is designed by James A. Wilson and published by Starling Games. All card art,
+  card names and card text are © Starling Games and their artists.
+- **Card images and English rules text**: [Dized Rules – Everdell](https://rules.dized.com/game/0GI6_zUiQh2U27DV_13LJw/everdell),
+  the official rules maintained with the publisher. Images are linked from Dized, not stored
+  in this repository.
+- **Dutch card names**: *Everdell – Nederlandstalige vertaling kaarten* (v06), a Dutch translation
+  of the cards by Karel Titeca.
 
-Fan-made reference, not affiliated with Starling Games.
+This is a non-commercial, fan-made reference for players. It is not affiliated with or endorsed
+by Starling Games or Dized. If you are a rights holder and want something changed or removed,
+please open an issue.

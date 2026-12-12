@@ -73,7 +73,9 @@ with gallery_tab:
 
 st.divider()
 st.caption(
-    "Fan-made reference, not affiliated with Starling Games. "
+    "Everdell is designed by James A. Wilson and published by Starling Games; "
+    "card art, names and text © Starling Games and their artists. "
     "Card images and English rules text: [Dized Rules](https://rules.dized.com/game/0GI6_zUiQh2U27DV_13LJw/everdell). "
-    "Dutch card names: Dutch translation by Karel Titeca (v06)."
+    "Dutch card names: Dutch translation of the cards by Karel Titeca (v06). "
+    "Non-commercial fan-made reference, not affiliated with or endorsed by Starling Games or Dized."
 )
