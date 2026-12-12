@@ -124,6 +124,18 @@ def test_search_shows_special_events_for_card():
     assert "Pristine Chapel Ceiling" in subheaders(app)
 
 
+def test_own_dutch_names_for_husband_and_wife():
+    """Our edition calls Husband/Wife 'Man'/'Vrouw' (set in data/dutch_name_overrides.csv)."""
+    app = run_app()
+    options = app.selectbox[0].options
+    assert {"Man", "Vrouw"} <= set(options)
+    assert not {"Boer", "Boerin"} & set(options)
+    # The Farm's link button and the Flying Doctor Service text use the new names too.
+    assert app.button(key="link_Farm").label == "🔗 Man / Vrouw"
+    app.button(key="required_flying_doctor_service").click().run(timeout=30)
+    assert any("Man/Vrouw-paar" in md.value for md in app.markdown)
+
+
 def test_gallery_filter_on_critters():
     app = run_app()
     app.radio[0].set_value("Critter").run(timeout=30)

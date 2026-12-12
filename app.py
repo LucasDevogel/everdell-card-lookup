@@ -1,4 +1,4 @@
-﻿"""Everdell card lookup: find a card by its Dutch name, browse the card images, and see which
+"""Everdell card lookup: find a card by its Dutch name, browse the card images, and see which
 Special Events each card counts towards.
 
 Shows the English card image and rules text for the 48 base-game cards, their card colour,
@@ -47,19 +47,29 @@ def apply_overrides(table: pd.DataFrame, overrides: dict[str, str]) -> pd.DataFr
     return table
 
 
+def data_version() -> tuple[float, ...]:
+    """Last-modified times of the data files: when a file changes, the cache is refreshed."""
+    return tuple(path.stat().st_mtime for path in sorted(DATA_DIR.glob("*.csv")))
+
+
 @st.cache_data
-def load_data() -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Load cards and Special Events once (cached between reruns)."""
-    overrides_table = pd.read_csv(DATA_DIR / "dutch_name_overrides.csv").dropna()
+def load_data(data_dir: str, version: tuple[float, ...]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Load cards and Special Events (cached until data_dir or a data file changes).
+
+    'version' is not used inside the function; it is part of the cache key, so editing for example
+    data/dutch_name_overrides.csv shows up after a browser refresh, without restarting the app.
+    """
+    folder = Path(data_dir)
+    overrides_table = pd.read_csv(folder / "dutch_name_overrides.csv").dropna()
     overrides = dict(zip(overrides_table["english_name"], overrides_table["dutch_name"].str.strip()))
 
-    cards = pd.read_csv(DATA_DIR / "cards.csv").merge(
-        pd.read_csv(DATA_DIR / "card_details.csv"), on="english_name", validate="one_to_one"
+    cards = pd.read_csv(folder / "cards.csv").merge(
+        pd.read_csv(folder / "card_details.csv"), on="english_name", validate="one_to_one"
     )
     cards = apply_overrides(cards, overrides)
     cards = cards.sort_values("dutch_name").set_index("english_name", drop=False)
 
-    events = apply_overrides(pd.read_csv(DATA_DIR / "special_events.csv"), overrides)
+    events = apply_overrides(pd.read_csv(folder / "special_events.csv"), overrides)
     events["requires"] = events["requires"].fillna("").str.split(";").map(lambda x: [n for n in x if n])
     # Fill the {English name} placeholders in the Dutch text with the current Dutch card names.
     dutch_names = dict(zip(cards["english_name"], cards["dutch_name"]))
@@ -186,7 +196,7 @@ def required_dialog(slug: str) -> None:
 
 # --- Page -------------------------------------------------------------------------------------
 
-cards, events = load_data()
+cards, events = load_data(str(DATA_DIR), data_version())
 
 st.title("🌳 Everdell card lookup")
 st.write(
