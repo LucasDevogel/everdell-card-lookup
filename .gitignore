@@ -1,0 +1,13 @@
+# Local conda environment
+env/
+
+# Python caches
+__pycache__/
+.pytest_cache/
+
+# Source PDF (third-party translation with the translator's contact details);
+# only needed locally by scripts/build_cards.py, not by the app.
+*.pdf
+
+# Secrets
+.env
