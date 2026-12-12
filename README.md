@@ -5,6 +5,17 @@ name, or browse the card images, and read the English card text.
 
 Covers the 48 critters and constructions of the base game.
 
+- **Search by Dutch name**: card image, English text, card colour and the linked card.
+- **Card gallery**: filter by Critter/Construction and by card colour; the 🔗 button under a
+  card shows its linked card (a Construction lets you play its linked Critter for free).
+
+## Data
+
+- `data/cards.csv`: Dutch and English names, English rules text and image links, built by
+  `scripts/build_cards.py`.
+- `data/card_details.csv`: card colour and linked cards, read by hand from the card images.
+  `tests/test_app.py` checks that every link points both ways.
+
 ## Run locally
 
 ```powershell

@@ -1,0 +1,49 @@
+english_name,color,linked_cards
+Architect,Purple,Crane
+Bard,Tan,Theater
+Barge Toad,Green,Twig Barge
+Castle,Purple,King
+Cemetery,Red,Undertaker
+Chapel,Red,Shepherd
+Chip Sweep,Green,Resin Refinery
+Clocktower,Blue,Historian
+Courthouse,Blue,Judge
+Crane,Blue,Architect
+Doctor,Green,University
+Dungeon,Blue,Ranger
+Ever Tree,Purple,Any
+Fair Grounds,Green,Fool
+Farm,Green,Husband;Wife
+Fool,Tan,Fair Grounds
+General Store,Green,Shopkeeper
+Historian,Blue,Clocktower
+Husband,Green,Farm
+Inn,Red,Innkeeper
+Innkeeper,Blue,Inn
+Judge,Blue,Courthouse
+King,Purple,Castle
+Lookout,Red,Wanderer
+Mine,Green,Miner Mole
+Miner Mole,Green,Mine
+Monastery,Red,Monk
+Monk,Green,Monastery
+Palace,Purple,Queen
+Peddler,Green,Ruins
+Post Office,Red,Postal Pigeon
+Postal Pigeon,Tan,Post Office
+Queen,Red,Palace
+Ranger,Tan,Dungeon
+Resin Refinery,Green,Chip Sweep
+Ruins,Tan,Peddler
+School,Purple,Teacher
+Shepherd,Tan,Chapel
+Shopkeeper,Blue,General Store
+Storehouse,Green,Woodcarver
+Teacher,Green,School
+Theater,Purple,Bard
+Twig Barge,Green,Barge Toad
+Undertaker,Tan,Cemetery
+University,Red,Doctor
+Wanderer,Tan,Lookout
+Wife,Purple,Farm
+Woodcarver,Green,Storehouse
