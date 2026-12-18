@@ -136,6 +136,25 @@ def test_own_dutch_names_for_husband_and_wife():
     assert any("Man/Vrouw-paar" in md.value for md in app.markdown)
 
 
+def test_own_dutch_names_for_bard_and_clocktower():
+    """Our edition calls the Bard 'Zanger' and the Clocktower 'Klokkentoren'."""
+    app = run_app()
+    options = app.selectbox[0].options
+    assert {"Zanger", "Klokkentoren"} <= set(options)
+    assert not {"Bard", "Kloktoren"} & set(options)
+
+
+def test_search_finds_special_event_and_its_cards():
+    app = run_app()
+    options = app.selectbox[0].options
+    assert len(options) == 48 + 16
+    app.selectbox[0].select("Een avond vuurwerk (Special Event)").run(timeout=30)
+    assert not app.exception
+    titles = subheaders(app)
+    assert titles[0] == "An Evening of Fireworks"
+    assert "Lookout" in titles  # one of the cards this event needs
+
+
 def test_gallery_filter_on_critters():
     app = run_app()
     app.radio[0].set_value("Critter").run(timeout=30)

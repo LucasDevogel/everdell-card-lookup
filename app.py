@@ -183,15 +183,19 @@ def events_dialog(english_name: str) -> None:
         show_event(event)
 
 
-@st.dialog("Cards required for this Special Event", width="large")
-def required_dialog(slug: str) -> None:
-    """Pop-up window with the cards a Special Event requires."""
-    event = events.loc[slug]
+def show_required_cards(event: pd.Series) -> None:
+    """Show the cards a Special Event requires."""
     st.info(f"To achieve **{event['dutch_name']}** ({event['english_name']}) you need:")
     if not event["requires"]:
         st.write(event["text_en"])
     for name in event["requires"]:
         show_card(cards.loc[name])
+
+
+@st.dialog("Cards required for this Special Event", width="large")
+def required_dialog(slug: str) -> None:
+    """Pop-up window with the cards a Special Event requires."""
+    show_required_cards(events.loc[slug])
 
 
 # --- Page -------------------------------------------------------------------------------------
@@ -210,14 +214,25 @@ search_tab, gallery_tab, events_tab = st.tabs(
 )
 
 with search_tab:
-    dutch_name = st.selectbox(
-        "Dutch card name",
-        options=cards["dutch_name"],
+    # One search box for cards and Special Events. Each option is the text shown in the list;
+    # the dict says what it points to: ("card", English name) or ("event", slug).
+    search_options = {name: ("card", english) for english, name in cards["dutch_name"].items()}
+    search_options |= {
+        f"{name} (Special Event)": ("event", slug) for slug, name in events["dutch_name"].items()
+    }
+    choice = st.selectbox(
+        "Dutch card or Special Event name",
+        options=sorted(search_options, key=str.lower),
         index=None,
-        placeholder="Start typing, e.g. 'boer' or 'kerk'…",
+        placeholder="Start typing, e.g. 'boer', 'kerk' or 'vuurwerk'…",
     )
-    if dutch_name:
-        card = cards[cards["dutch_name"] == dutch_name].iloc[0]
+    if choice and search_options[choice][0] == "event":
+        event = events.loc[search_options[choice][1]]
+        show_event(event)
+        st.markdown("#### 🃏 Cards this event needs")
+        show_required_cards(event)
+    elif choice:
+        card = cards.loc[search_options[choice][1]]
         show_card(card)
         st.markdown("#### 🔗 Linked card")
         show_linked_cards(card)
